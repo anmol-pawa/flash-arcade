@@ -52,6 +52,14 @@ export async function GET(
     const value = res.headers.get(header);
     if (value) headers.set(header, value);
   }
+  // Anyone can upload to archive.org, so an item may hold an HTML or SVG page.
+  // Served as-is it would run script on our origin; neutralise it instead.
+  // Ruffle only reads the bytes, so none of this affects playback.
+  if (/html|svg|xml|javascript/i.test(headers.get("content-type") ?? "")) {
+    headers.set("content-type", "application/octet-stream");
+  }
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Content-Security-Policy", "default-src 'none'; sandbox");
   // Items on archive.org are immutable once uploaded.
   headers.set("Cache-Control", "public, max-age=86400, immutable");
 

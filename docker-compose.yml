@@ -24,7 +24,7 @@ services:
     ports:
       # 5434 on the host: 5432 is a common local install, and 5433 is
       # already taken by the stackcraft project's database.
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       # Postgres 18+ wants the mount at /var/lib/postgresql, NOT the
       # /var/lib/postgresql/data path used for 17 and earlier. The image stores

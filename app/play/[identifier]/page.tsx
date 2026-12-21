@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { detailsUrl, getGame, getRelatedGames, type GameDetail } from "@/lib/archive";
+import { sanitizeDescription } from "@/lib/sanitize";
 import GameStage from "@/components/GameStage";
 import RelatedGames from "@/components/RelatedGames";
 
@@ -88,8 +89,9 @@ export default async function PlayPage(props: PageProps<"/play/[identifier]">) {
           {game.description ? (
             <div
               className="prose-sm max-w-none space-y-2 text-sm leading-relaxed text-zinc-400 [&_a]:text-emerald-400 [&_a]:underline"
-              // The Archive stores descriptions as author-supplied HTML.
-              dangerouslySetInnerHTML={{ __html: game.description }}
+              // The Archive stores descriptions as uploader-supplied HTML, and
+              // anyone can upload: sanitise it or it runs script on our origin.
+              dangerouslySetInnerHTML={{ __html: sanitizeDescription(game.description) }}
             />
           ) : (
             <p className="text-sm text-zinc-500">

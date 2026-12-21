@@ -15,10 +15,11 @@
   "dependencies": {
     "@ruffle-rs/ruffle": "^0.4.1",
     "@tanstack/react-query": "^5.101.3",
-    "next": "16.2.10",
+    "next": "16.5.3",
     "pg": "^8.23.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "sanitize-html": "^2.19.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
@@ -27,8 +28,9 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
